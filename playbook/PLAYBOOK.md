@@ -145,7 +145,7 @@ Checks added after Deed #4, where the owner caught each of these himself:
 - **Screen takes.** The owner drives and the agent records. Say beforehand what a full-screen recording will show. Raw takes stay outside the repository; scenes are cropped to the page.
 
   **One driver, named first.** Before the recorder starts, say who drives the page (the owner by hand, or the agent through the browser relay at his request) and who starts and stops the recorder. Capture the tab, not the screen, where the host allows it. In Deed #7 a whole-screen recording ran while each side waited for the other to drive, and nothing in it was usable.
-- **Covering a secret.** Cover it for its whole time on screen with a margin, then check by OCR over every frame of the clip and by eye at both edges of the cover.
+- **Covering a secret.** Cover it for its whole time on screen with a margin, then check by OCR over every frame of the clip and by eye at both edges of the cover. `video/check_covered.py CLIP STRING` is the OCR check. Run its control first (`--expect-found`, on the uncovered take): a clean result means something only if the same reader finds the string when it is there. Record both counts, and check the scene again in the assembled file. The owner's own wallet address is covered like a secret.
 - **One fault, every scene.** When one scene has a fault, look for the same fault in every scene before rendering again.
 
 Checks added after Deed #5:
