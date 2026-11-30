@@ -11,6 +11,10 @@
 // i-th sentence of the scene's script starts, so the picture changes when the words do.
 // stage-example.html is a worked example.
 //
+// voice-hits.json, when there is one, gives {"SCENE ID": [seconds, ...]}: when the owner starts
+// each sentence in his own recording (voice_hits.py writes it). A scene named there is drawn to
+// those times instead of the reference voice's. Its length does not change.
+//
 // A clip that already exists is never drawn again: the scene is skipped with a line saying so.
 // To redraw a changed scene, give it a new take number in the manifest. To add one scene to a
 // cut whose other clips exist, add it to the manifest and run with or without --scene=ID.
@@ -33,6 +37,7 @@ async function main() {
   for (const dir of ['validation', ...specs.flatMap(s => [dirname(s.selectedTake), dirname(s.endStill)])]) await mkdir(dir, { recursive: true });
   const only = process.argv.find(a => a.startsWith('--scene='))?.slice(8);
   const receipt = JSON.parse(await readFile('narration-v1.json', 'utf8'));
+  const voiceHits = existsSync('voice-hits.json') ? JSON.parse(await readFile('voice-hits.json', 'utf8')) : {};
   const browser = await puppeteer.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium', headless: true, args: ['--disable-gpu', '--disable-dev-shm-usage'] });
   try {
     const page = await browser.newPage();
@@ -45,7 +50,9 @@ async function main() {
       // Sentences are matched in order, each from the caption after the last match, so two
       // sentences that open with the same four words get their own start times.
       let from = 0;
-      const hits = scene.script.map(s => {
+      const said = voiceHits[scene.id];
+      if (said && said.length !== scene.script.length) throw new Error(`${scene.id}: voice-hits.json has ${said.length} times for ${scene.script.length} sentences`);
+      const hits = said ?? scene.script.map(s => {
         const prefix = s.split(' ').slice(0, 4).join(' ');
         const at = entry.captions.findIndex((c, i) => i >= from && c.text.replaceAll('\n', ' ').startsWith(prefix));
         if (at < 0) throw new Error(`Missing caption timing: ${prefix}`);
