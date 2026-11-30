@@ -21,6 +21,8 @@ place_captions.py those word times + the wording he confirmed -> the booth's pac
                   with each caption on the word it starts with
 voice_hits.py     his word times against the reference's, sentence by sentence -> voice-hits.json,
                   the scenes whose picture is more than a second out; animate.cjs draws them to it
+check_covered.py  a clip + a string that must not be readable in it -> every frame read by OCR;
+                  with --expect-found, the control on the uncovered take
 sources/          screen takes, stills, diagrams, screenshots
 validation/       phase stills, contact sheet, decode log
 receipts/         SHA-256 of each render, and each scene's exact length in frames
