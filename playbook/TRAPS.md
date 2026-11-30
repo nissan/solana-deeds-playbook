@@ -13,6 +13,9 @@ Facts that cost a retry on Deeds #1 to #5. Each was true when observed in Novemb
 - A library's transfer validation may accept any amount at or above the expected one. Do not report it as an exact-amount check; read the balances for the exact amount.
 - Pyth's price service (Hermes) has needed an API key since Pyth's upgrade of 26 August 2026; a request without one gets 401. A reviewer needs their own key to run a reproduction that fetches prices.
 - Pyth's receiver marks an update posted by its one-instruction shortcut as partially verified when it carries fewer signatures than the full threshold. A program that asks for full verification refuses it. Have the signatures checked first, in their own transaction: both together do not fit in 1,232 bytes. A local validator with the real programs shows this; a test that writes the price account by hand does not.
+- Metaplex's Bubblegum V2 charges a protocol fee on every mint, paid to the tree's config account. The library call that builds the mint does not mention it. Its fee page shows one program at a time: the others are behind tabs and are not in the page's text until clicked.
+- A compressed NFT that is minted and marked non-transferable in one transaction needs a proof for a leaf that does not exist yet, and the proof takes room: at fourteen levels with no canopy it left 88 characters for the metadata address.
+- A client library's send-and-confirm can hold the process open on a websocket after the transaction is confirmed. A command that has done its work and never exits is this.
 
 ## Toolchain
 
@@ -52,6 +55,9 @@ Facts that cost a retry on Deeds #1 to #5. Each was true when observed in Novemb
 - A status line written before a merge stays "awaiting merge" after it. Nothing checks it. Rewrite it in the sitting the merge lands.
 - A tool that sets an issue's text from a file overwrites whatever was there, including text from an unmerged branch that `main` does not hold. Compare the live text with `main`'s copy first, and keep the saved previous text.
 - A long line in a terminal view can be cut short without a mark. Text that will be posted is printed wrapped and read in full first.
+- A mutation run in a copy of the project can report every change "caught" because the copy's tests cannot start at all. Run the unchanged copy first and refuse to go on unless it passes.
+- A check that writes a file per frame fills a temporary folder with a quota in a few runs, and then fails without reading anything. The script removes its own frames; a failure on quota is not a pass.
+- A command-line tool can be replaced under a running shell by its version manager. "No such file" for a tool that worked a minute ago is this; `hash -r`.
 
 ## Video
 
@@ -76,6 +82,8 @@ Facts that cost a retry on Deeds #1 to #5. Each was true when observed in Novemb
 - A narration that says "this one" over a still gives the viewer nothing to follow. Move the picture when the words point.
 - Two sentences that open with the same four words used to get the same start time in an animated scene.
 - A long job in the background that prints nothing can be hung. Give it a timeout and check it.
+- A speech transcriber run on a whole cut can skip seconds of clear speech and time one word of it in the gap. Transcribe each scene on its own.
+- A transcriber writes "0.197" where the captions say "zero point one nine seven". A word matcher sees two different texts.
 
 ## Publishing
 
@@ -116,6 +124,9 @@ Facts that cost a retry on Deeds #1 to #5. Each was true when observed in Novemb
 - A tool's site may link no social account. Look in its source repository's README, and in its maker's account, before saying it has none.
 - A network's mentions list can omit replies made deep in a thread. Open the thread under your own last reply.
 - Two sessions can answer from the same account without knowing of each other. Look for an existing answer under the question before typing one.
+- A video's subtitle upload can ignore a file given to its input before the dialog's own "Continue" is pressed, and close as if it had worked. The page says "uploaded" only when it has.
+- A video's visibility chosen in the details page's popup is not saved by the popup's "Done". The page's own Save enables a moment later and must be pressed; reload and read the visibility.
+- A video's id can begin with a hyphen. A script that takes the id as its first argument wants it as it is; a `--` put in front becomes the id.
 
 ## Evaluating someone else's tool
 
