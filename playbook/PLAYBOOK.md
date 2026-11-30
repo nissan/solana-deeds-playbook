@@ -238,6 +238,16 @@ Read each outcome's whole status before closing its issue; a list cut short hide
 
 Added on 26 November 2026. Deed #2 had been public for six days while its plan said the work was not started, all four issues were open, and no record existed of the narrated cut, its hash or the owner's approval. Deed #3's stretch outcome was nearly closed as delivered from a shortened listing; it had never been built.
 
+**Every "worth extracting" item gets a home before the retrospective ends.** A list of things to extract later, with no owner, is a decision not to extract them. For each candidate, do one of three things and write down which:
+
+- **Do it now**, as a proposed change to this playbook, a skill, or the repository's own files.
+- **File it as an issue in the repository that owns its home**: this playbook's master for a step, a brief or a trap; the tooling repository for a shared script; the skills repository for a skill. The forge is the record. Do not keep a second list in a journal, a handoff file or a lesson.
+- **Drop it**, with one sentence saying why.
+
+Read a candidate's home in full before proposing a change to it: a search for a word shows that the word appears, not that a rule exists. Report anything in your own recent work that broke a rule you found while reading.
+
+Added on 30 November 2026. After Deed #1's follow-up outcomes, two retrospectives ended with such lists and nothing was built until the owner asked four days later.
+
 ## 10. After the release: replies and fixes
 
 Publishing is not the end. Someone may reply with a fault, and they may be right.
