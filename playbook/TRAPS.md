@@ -58,6 +58,10 @@ Facts that cost a retry on Deeds #1 to #5. Each was true when observed in Novemb
 - A mutation run in a copy of the project can report every change "caught" because the copy's tests cannot start at all. Run the unchanged copy first and refuse to go on unless it passes.
 - A check that writes a file per frame fills a temporary folder with a quota in a few runs, and then fails without reading anything. The script removes its own frames; a failure on quota is not a pass.
 - A command-line tool can be replaced under a running shell by its version manager. "No such file" for a tool that worked a minute ago is this; `hash -r`.
+- A branch rule requiring verified signatures does not show on a pull request until a maintainer tries to merge it. Read the target's rules before the first push.
+- An SSH key registered on an account for authentication does not verify commits; it has to be registered again as a signing key.
+- A hosted log carries colour codes inside its words, so a search for "error:" finds nothing. Strip them before searching, and read the first diagnostic, not the last line: "could not compile" names no cause.
+- A failure notice goes to whoever's push set the run off, whatever broke. A reporting workflow that checks out a branch of another repository fails for everyone once that branch is gone.
 
 ## Video
 
