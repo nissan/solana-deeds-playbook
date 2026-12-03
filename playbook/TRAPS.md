@@ -62,6 +62,13 @@ Facts that cost a retry on Deeds #1 to #5. Each was true when observed in Novemb
 - An SSH key registered on an account for authentication does not verify commits; it has to be registered again as a signing key.
 - A hosted log carries colour codes inside its words, so a search for "error:" finds nothing. Strip them before searching, and read the first diagnostic, not the last line: "could not compile" names no cause.
 - A failure notice goes to whoever's push set the run off, whatever broke. A reporting workflow that checks out a branch of another repository fails for everyone once that branch is gone.
+- A scripted source in a test can stand where the code the scenario is about should run, and the scenario passes without touching it. For each scenario, name the real function it executes, then break that function and see the test fail.
+- A control for a scanner can report "not caught" for a kind of pattern it was never run against. List each kind the control covers and show the scanner firing on a planted one of each.
+- A negative check can pass because it removed the wrong thing (the newest row, not the one meant). When one passes, confirm what it changed.
+- A container's health check can pass on a temporary server the image starts during first-time setup. Ask over the interface the dependent service uses, and count cold starts to see an intermittent fault.
+- The owner can say nothing was recorded when takes are on disk. Before starting again on anyone's word that no work exists, list the files with their hashes and show him.
+- A read-back can be the broken part: text read from a detached copy of a page element loses its line breaks and then differs from the draft. Before reporting a mismatch, run the same read on an earlier item known to be right.
+- An append-only record (intake receipts) is not brought up to date by rewriting old entries' hashes. Add an entry that carries the new value.
 
 ## Video
 
