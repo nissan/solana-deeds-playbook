@@ -84,7 +84,17 @@ for scene in manifest["scenes"]:
                 f":fontcolor={line.get('color', 'white')}:fontsize={line['size']}:x={x}:y={line['y']}{enable}"
             )
         draw = ",".join(labels)
-        run("-f", "lavfi", "-i", f"color=c=0x0b0b0f:s=1280x720:r=30:d={length}", "-i", audio,
+        backdrop = scene.get("backdrop")
+        if backdrop:
+            # A generated backdrop, dimmed under the text and labelled on every frame it is drawn in.
+            dim = backdrop["dim"]
+            draw = (f"scale=1280:-2,crop=1280:720,setsar=1,fps=30,colorchannelmixer=rr={dim}:gg={dim}:bb={dim},"
+                    f"drawtext=fontfile={REG}:text='{esc(backdrop['label'])}':expansion=none"
+                    f":fontcolor=0x8fa3bd:fontsize=15:x=w-text_w-50:y=56,{draw}")
+            picture = ("-loop", "1", "-t", length, "-i", ROOT / backdrop["image"])
+        else:
+            picture = ("-f", "lavfi", "-i", f"color=c=0x0b0b0f:s=1280x720:r=30:d={length}")
+        run(*picture, "-i", audio,
             "-vf", draw, "-af", f"apad,atrim=0:{length}", *VENC, *AENC, "-t", length, seg)
     elif kind == "still":
         length = voice["durationSeconds"] + 0.3

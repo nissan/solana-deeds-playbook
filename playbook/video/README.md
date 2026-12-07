@@ -49,7 +49,7 @@ Top level: `project`, `sourceCommit` (the commit the demo shows), `geometry` (12
 
 Each scene has a stable `id`, a `purpose`, a `script` (a list of sentences to speak), and a `mediaType`:
 
-- `card`: `lines` of text, each with `text`, `size`, `y`, and optionally `x`, `color`, and `at` (seconds into the scene when the line appears). Lines with `at` are how a terminal replay is animated; lines with `x` are set in the mono font on a terminal panel.
+- `card`: `lines` of text, each with `text`, `size`, `y`, and optionally `x`, `color`, and `at` (seconds into the scene when the line appears). Lines with `at` are how a terminal replay is animated; lines with `x` are set in the mono font on a terminal panel. An optional `backdrop` (`image`, `dim` from 0 to 1, `label`) puts a dimmed picture behind the text and draws the label on every frame; use it for a generated backdrop, with a label that says so. A card with a backdrop can come out one frame shorter than the same card without one: compare the segment files.
 - `still`: `selectedTake` is an image held for the length of the narration.
 - `source`: `selectedTake` is a screen recording; `endStill` is required, and is held if the narration runs longer than the recording.
 - `clip` with `"stage": true`: an animated scene. `animate.cjs` draws it from `stage.html` into `selectedTake` and writes `endStill`. Each sentence of the script starts a phase of the picture, so the drawing changes when the words do. This is how the analogy scenes are made.
@@ -76,6 +76,16 @@ His takes are filed under scene ids, and a scene he has recorded must not change
 4. Render a new numbered cut and its clean copy. Compare the two segment files: no existing scene's frame count may differ, unless that scene's picture is the thing being changed.
 5. Compare the narration receipt with the copy from before: no existing scene's entry may differ.
 6. Import into the booth with `--replace`, then confirm his choices and every take file are unchanged.
+
+**When `--replace` refuses.** It refuses if a scene that has a take would disappear, which is what happens when the words of a recorded scene change and it takes a new id. Then:
+
+1. List his takes from the booth's own `takes/<video>/` folder, scene by scene, with the take he chose for each. Not from the media folder: that holds the pictures and the reference audio only.
+2. Tell him which scenes' takes will be set aside because their words changed, before building the cut.
+3. Import the new cut under a new id. Copy the takes and the choices of every scene whose id is unchanged, and compare each copy by hash.
+4. Move the old entry, with its takes, to an archive folder outside the booth with a checksum list. Delete nothing.
+5. Confirm from the booth that each carried scene lists its takes and its choice, and tell him where to carry on.
+
+Added on 7 December 2026. Deed #11 changed recorded scenes' words twice; 30 and then 23 take files were carried across this way and matched.
 
 ## Screen recordings and screenshots
 

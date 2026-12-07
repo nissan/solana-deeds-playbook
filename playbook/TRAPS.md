@@ -5,7 +5,7 @@ Facts that cost a retry on Deeds #1 to #5. Each was true when observed in Novemb
 ## Devnet
 
 - The public devnet RPC faucet answered `410: The RPC faucet is closed on this cluster`. A provider's devnet airdrop returned HTTP 500 twice. The web faucet needs a person. Ask the owner to top up the shared payer.
-- The public devnet RPC rate-limits sends (`429 Too Many Requests`) partway through a multi-transaction script. Use the owner's keyed RPC when it is available, or back off between sends.
+- The public devnet RPC rate-limits sends (`429 Too Many Requests`) partway through a multi-transaction script. Use the owner's keyed RPC when it is available, or back off between sends. It can also answer 429 while a script waits for a confirmation, after the transaction has landed: send once, then poll by signature, and look a signature up before sending anything again.
 - An RPC node's token index can trail a transfer that was just confirmed. Poll before asserting a balance.
 - RPC error codes come back as `bigint` from `@solana/kit`. Comparing them to a number fails the comparison, not the transaction.
 - A wallet may embed an older payment library that refuses a recipient whose main account does not exist, even for a token payment. An address that has never held SOL has none. Fund the recipient before a phone test.
@@ -16,6 +16,9 @@ Facts that cost a retry on Deeds #1 to #5. Each was true when observed in Novemb
 - Metaplex's Bubblegum V2 charges a protocol fee on every mint, paid to the tree's config account. The library call that builds the mint does not mention it. Its fee page shows one program at a time: the others are behind tabs and are not in the page's text until clicked.
 - A compressed NFT that is minted and marked non-transferable in one transaction needs a proof for a leaf that does not exist yet, and the proof takes room: at fourteen levels with no canopy it left 88 characters for the metadata address.
 - A client library's send-and-confirm can hold the process open on a websocket after the transaction is confirmed. A command that has done its work and never exits is this.
+- A vendor SDK's default arguments can be refused by the vendor's own program on devnet. Simulate the SDK's defaults before copying them into a client.
+- A refusal can come from the wrong program: a redeem meant to be refused as too early was refused by the System program, for want of SOL to open a fee account. Assert the named error of the program under test, not that the transaction failed.
+- A program's published IDL can list different errors from the ones the program returns: the same code had one name in the file and another in the log. Take error names from the program's log.
 
 ## Toolchain
 
@@ -25,7 +28,9 @@ Facts that cost a retry on Deeds #1 to #5. Each was true when observed in Novemb
 - A user-level cargo `target-dir` sends build output outside the repository. Override it in the repository's `.cargo/config.toml`.
 - Anchor creates `init_if_needed` accounts before it runs `has_one` and seeds checks, so a caller can see a later check's error. The transaction still reverts.
 - Templates ship their own agent skill folders and advisories. Remove the former; run the package audit and patch the latter.
-- A framework's development server can write its own agent-instructions file into the project on first start. Switch that off in its config, and check the tree after the first run.
+- A framework's development server can write its own agent-instructions file into the project on first start. Switch that off in its config, and check the tree after the first run. One framework needed two settings off, not one.
+- A package manager can add a setting to the workspace file on install (an exclusion list for its release-age rule). Read the diff after the first install and decide whether it stays.
+- A quickstart that installs tools with a version manager and then calls them bare fails on a clean machine: the tools are not on the `PATH`. Write each command the way a new shell needs it.
 - A package's newest version on the registry may be months behind its source repository, with the release workflow started by hand. Read the default branch and the open issues before porting anything.
 - A framework's development server can block its page scripts for any origin but localhost. A page opened from a phone or another machine then never polls. Use a production build for other devices.
 - A secret scan of the working tree flags a framework's build output, which holds generated keys. Scan the history and the tracked tree, and say which files a finding was in.
@@ -66,9 +71,13 @@ Facts that cost a retry on Deeds #1 to #5. Each was true when observed in Novemb
 - A control for a scanner can report "not caught" for a kind of pattern it was never run against. List each kind the control covers and show the scanner firing on a planted one of each.
 - A negative check can pass because it removed the wrong thing (the newest row, not the one meant). When one passes, confirm what it changed.
 - A container's health check can pass on a temporary server the image starts during first-time setup. Ask over the interface the dependent service uses, and count cold starts to see an intermittent fault.
-- The owner can say nothing was recorded when takes are on disk. Before starting again on anyone's word that no work exists, list the files with their hashes and show him.
+- The owner can say nothing was recorded when takes are on disk. Before starting again on anyone's word that no work exists, list the files with their hashes and show him. This covers the builder's own word too: in Deed #11 it told him twice that nothing was recorded, after listing the booth's media folder. Takes are in the booth's `takes/` folder.
 - A read-back can be the broken part: text read from a detached copy of a page element loses its line breaks and then differs from the draft. Before reporting a mismatch, run the same read on an earlier item known to be right.
 - An append-only record (intake receipts) is not brought up to date by rewriting old entries' hashes. Add an entry that carries the new value.
+- A helper that runs `git stash` in a worktree puts the whole uncommitted change away. Anything synced after that comes from the unchanged tree. Never stash in a helper; compare against a named commit.
+- A scanner control can plant nothing because the planted file's name is in `.gitignore`. "Nothing to commit" is the sign; force the add.
+- A form that asks the owner to tick the items you have wrong can come back with every item ticked, meaning all are right. Ask each as "caption it as X: yes or no". When two answers contradict, show both and ask again.
+- Waiting on a page that will not settle, in silence, looks like being stuck. After a minute, say what you are waiting for and offer the owner the alternative.
 
 ## Video
 
@@ -101,6 +110,9 @@ Facts that cost a retry on Deeds #1 to #5. Each was true when observed in Novemb
 - A video platform does not let an upload's file be replaced. A re-recorded video gets a new address, and every link to the old one has to be found and changed.
 - Uploading a caption file can leave it as an unpublished draft while the page says "uploaded". Publish it, then confirm from a signed-out page that a manual track is listed beside the automatic one.
 - Deleting an old upload leaves a dead link in every post that cannot be edited. Say which posts before deleting.
+- A video platform can answer a change of visibility, minutes after an upload, with "still checking your content" and an offer to publish anyway. Do not take the offer. Wait for its notices to clear, change it again, reload and read it.
+- A chat page in a tab that has never been in front can show "updating" in its header for minutes while its input works. What that means was not established. Tell the owner at once; he can see the tab.
+- The links inside a sent post may not be readable from the post's own page. Report where they lead as unconfirmed, not as checked.
 - One social network lets a post be edited and rewrites links into its own short form; resolve the short link to confirm where it goes. Another offers no edit after a short window; add a reply instead.
 - The owner's blog shows a Mermaid block as code. Render the diagram to an image and embed that.
 - The blog's link check rejects its own address written with `www.`. Use the bare host.

@@ -32,7 +32,7 @@ Recording uses the owner's microphone. Start the booth and hand it over; never s
 
    This cuts one silent clip per scene on exact frames and copies each scene's reference audio. Audio paths in `narration-v1.json` are read relative to that file. To swap in a corrected picture or script later, run it again with `--replace`: takes and choices are kept, and it refuses if a scene that already has a take would disappear.
 
-5. **Hand over.** Start the booth (`./start`), check all scenes list with no missing clip or reference, and tell the owner it is ready and at what address. For each scene he reads the script, hears the reference, records, compares the picture with either voice, and keeps a take. He can stop and come back; takes and choices are saved as he goes. Then he presses "Assemble the final cut".
+5. **Hand over.** Start the booth (`./start`), check all scenes list with no missing clip or reference, and tell the owner it is ready and at what address. For each scene he reads the script, hears the reference, records, compares the picture with either voice, and keeps a take. He can stop and come back; takes and choices are saved as he goes. Then he presses "Assemble the final cut". His takes are in the booth's own `takes/<video>/<scene>/` folder. Before telling him that nothing has been recorded, or changing a cut on that belief, list that folder.
 
 6. **Check the cut he assembled.** It is `<media>/deed-NN/renders/deed-NN-voice-vKK.mp4`, with a `.srt` and a `.json` record beside it. Before calling it publishable:
    - The record's `reference` and `undecided` lists are empty. A cut that still uses the reference voice for any scene is a mixed cut: it presents a synthetic voice with nothing saying so, and it must not be uploaded.
@@ -56,6 +56,8 @@ Recording uses the owner's microphone. Start the booth and hand it over; never s
    Say plainly what you did not check: how the narration sounds, and any scene whose words he has not confirmed.
 
 7. **Approval.** The owner watches the assembled cut and approves that exact file. The approval attaches to its SHA-256. If he re-records a scene and assembles again, that is a new file and a new approval.
+
+   **Music, if he chose any, goes in after the captions.** Mix it under the captioned cut's sound at a fixed level, about 14 dB under his voice, without processing his track. Check that the mix with the music taken back out equals his track, that the picture is identical frame for frame, and that the loudness is near -16 LUFS. That is a new file: report its SHA-256, and it is the one he approves.
 
 8. **Upload and publish** as [README.md](README.md) and [PLAYBOOK.md](../PLAYBOOK.md) step 7 describe.
 

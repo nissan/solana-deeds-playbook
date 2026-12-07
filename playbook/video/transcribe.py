@@ -1,7 +1,7 @@
 """Transcribe an assembled cut on this machine, with a time for every word.
 
     uv run --no-project --with faster-whisper==1.2.1 --with av==18.1.1 \
-      python transcribe.py CUT.mp4 words.json [--model small.en]
+      python transcribe.py CUT.mp4 words.json [--model large-v3-turbo]
 
 Pin both: faster-whisper 1.2.1 fails to open the file with PyAV 19.
 
@@ -22,7 +22,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("cut", type=Path, help="the assembled video or its audio")
     parser.add_argument("out", type=Path, help="where to write the words")
-    parser.add_argument("--model", default="small.en")
+    # large-v3-turbo heard every word of a reference scene in Deed #11, where small.en had been the
+    # default. It is slower: about three minutes for a six-minute cut on a laptop CPU.
+    parser.add_argument("--model", default="large-v3-turbo")
     args = parser.parse_args()
     if args.out.exists():
         raise SystemExit(f"{args.out} exists; this script never overwrites a transcript")
